@@ -179,7 +179,7 @@ The platform is accessible via a React Native mobile app (Android and iOS) for p
  └──────────────┘        │                    │        └──────────────┘
                          │                    │
  ┌──────────────┐        │                    │        ┌──────────────┐
- │   Cow Owner  │◄──────►│     KHAMARIKAR    │◄──────►│  Krishibid   │
+ │   Cow Owner  │◄──────►│     KHAMARIKA    │◄──────►  │  Krishibid   │
  └──────────────┘        │                    │        └──────────────┘
                          │                    │
  ┌──────────────┐        │                    │        ┌──────────────┐
@@ -547,7 +547,7 @@ FR-ADMIN-02	The system shall allow administrators to view and manage registered 
 FR-ADMIN-03	The system shall allow administrators to activate, deactivate, or suspend user accounts when necessary.	Must	Admin management requirement
 FR-ADMIN-04	The system shall allow administrators to review and verify Krishibid and Veterinary Doctor profiles.	Must	Project scope
 FR-ADMIN-05	The system shall allow administrators to manage marketplace product listings and reported content.	Must	Project scope
-FR-ADMIN-06	The system shall allow administrators to manage Khamarikar shop products, orders, and stock information.	Must	Project scope
+FR-ADMIN-06	The system shall allow administrators to manage Khamarika shop products, orders, and stock information.	Must	Project scope
 FR-ADMIN-07	The system shall allow administrators to manage subscription plans, advertisements, and platform-related settings.	Should	Project scope
 FR-ADMIN-08	The system shall allow administrators to monitor platform activities, payment records, and relevant system reports.	Should	Project scope
 
