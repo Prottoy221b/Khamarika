@@ -31,7 +31,7 @@ Md Mahir Abdur Rohman-0112430233 (QA Lead and Development)
 
 This Software Requirements Specification (SRS) defines all functional and non-functional requirements for **KHAMARIKA** — a digital agriculture and livestock management platform designed to support farmers and other agriculture-related stakeholders in Bangladesh.
 
-The primary purpose of this document is to establish a clear and comprehensive understanding of the system's objectives, features, functionalities, constraints, and expected behavior. It serves as a formal reference for identifying what the system is expected to accomplish and how different users will interact with its services. The document will guide the system analysis, design, development, testing, and future maintenance activities of the Khamarikar platform.
+The primary purpose of this document is to establish a clear and comprehensive understanding of the system's objectives, features, functionalities, constraints, and expected behavior. It serves as a formal reference for identifying what the system is expected to accomplish and how different users will interact with its services. The document will guide the system analysis, design, development, testing, and future maintenance activities of the Khamarika platform.
 This document is intended for the following readers:
 - **Development team** — to understand the system requirements and use them as a foundation for system design and implementation.
 
@@ -48,7 +48,7 @@ This document is intended for the following readers:
 
 **System name:**KHAMARIKA
 
-Khamarikar is a digital agriculture and livestock management platform designed to connect farmers, poultry owners, cow owners, agricultural experts, rural veterinary practitioners, buyers, and sellers through a unified platform. The system aims to simplify agricultural and livestock-related activities by providing farm management facilities, expert consultation services, health management support, and an agricultural marketplace
+Khamarika is a digital agriculture and livestock management platform designed to connect farmers, poultry owners, cow owners, agricultural experts, rural veterinary practitioners, buyers, and sellers through a unified platform. The system aims to simplify agricultural and livestock-related activities by providing farm management facilities, expert consultation services, health management support, and an agricultural marketplace
 
 #### What the system WILL do (Must / Should from MoSCoW):
 
@@ -317,7 +317,7 @@ Marketplace	Buyer, Seller	Browse, search, and filter agricultural and livestock-
 Product Details	Buyer	Display product images, description, price, seller information, availability, and purchase options.
 Shopping Cart and Checkout	Buyer	Review selected products, update quantities, view order summary, select payment method, and confirm orders.
 Seller Dashboard	Seller	Manage product listings, prices, stock availability, incoming orders, and sales information.
-Khamarikar Own Shop	Buyer	Browse and purchase products directly offered by Khamarikar, including agricultural supplies, fertilizers, and medicines.
+Khamarika Own Shop	Buyer	Browse and purchase products directly offered by Khamarika, including agricultural supplies, fertilizers, and medicines.
 Accounting Dashboard	Farmer, Poultry Owner, Cow Owner	Record and manage income, expenses, and other financial activities related to farming and livestock operations.
 Reports and Analytics	Farmer, Poultry Owner, Cow Owner, Admin	Display relevant summaries, financial reports, production records, and platform activity statistics.
 Premium Subscription	Eligible Users	Display available subscription plans, plan details, pricing, benefits, and subscription options.
@@ -339,7 +339,7 @@ https://www.figma.com/design/cIHjcC3HshpAPXDk0edxtZ/Untitled?node-id=0-1&p=f&t=Z
 ---
 
 3.2 Hardware Interfaces
-Khamarikar will operate through users' existing devices and support selected hardware components to facilitate agricultural activities, livestock management, and document handling.
+Khamarika will operate through users' existing devices and support selected hardware components to facilitate agricultural activities, livestock management, and document handling.
 Smartphones, Tablets, Laptops, and Desktop Computers — Users will access the platform through modern web browsers. The system must support different screen sizes and input methods, including touchscreens, keyboards, and mouse devices.
 Camera — The system will allow users to capture or upload photographs of crops, livestock, poultry, and other agricultural-related information. Camera access must be requested through the web browser, and the system must handle permission denial gracefully.
 Microphone — The system may use the device microphone to capture voice input or voice notes where supported. Microphone access must require user permission and must not cause application errors if permission is denied.
@@ -352,17 +352,17 @@ The system will support these hardware interfaces through standard browser capab
 
 3.3 Software Interfaces
 Software Component / External Service	Version / Protocol	Purpose	Data Exchanged
-HTML5	Latest Standard	Provides the structure and content of the Khamarikar web application.	User interface elements, forms, tables, and application content.
+HTML5	Latest Standard	Provides the structure and content of the Khamarika web application.	User interface elements, forms, tables, and application content.
 CSS3	Latest Standard	Controls the visual presentation, layout, and responsive design of the platform.	Styling rules, layouts, and responsive design properties.
 JavaScript	ECMAScript 6+	Handles client-side interactions, form validation, dynamic content updates, and communication with the PHP backend.	User inputs, form data, API requests, and response data.
 PHP	Version to be finalized	Server-side programming language responsible for application logic, authentication, request processing, and database operations.	User information, crop records, livestock data, appointments, product details, orders, and financial records.
 MySQL	Version to be finalized · TCP/IP port 3306	Primary relational database management system for storing and managing application data.	User accounts, agricultural records, livestock information, expert profiles, appointments, products, orders, and transaction records.
 Apache HTTP Server	Version bundled with the selected XAMPP release · HTTP/HTTPS	Handles incoming web requests and serves the PHP-based application to users.	HTTP requests, application pages, form submissions, and uploaded files.
 XAMPP	Version to be finalized	Provides the local development and testing environment, including Apache, PHP, and the database server.	Application files, database connections, and local development data.
-Payment Gateway API	Provider and API version to be finalized · REST/HTTPS	Processes online payments for expert consultations, marketplace purchases, Khamarikar shop orders, and premium subscriptions.	Payment amount, order reference, transaction ID, payment status, and payment confirmation.
+Payment Gateway API	Provider and API version to be finalized · REST/HTTPS	Processes online payments for expert consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions.	Payment amount, order reference, transaction ID, payment status, and payment confirmation.
 SMS Gateway API	Provider and API version to be finalized · REST/HTTPS	If integrated, sends OTP codes and important SMS notifications, such as appointment reminders and order updates.	Recipient mobile number, message content, OTP code, and delivery status.
 Push Notification Service	Provider and API version to be finalized · HTTPS	If integrated, delivers notifications about appointments, consultations, orders, and other platform activities to supported devices.	Notification title, message body, recipient device token, and relevant reference information.
-Web Browsers	Latest stable versions	Provides users with access to the Khamarikar platform through smartphones, tablets, laptops, and desktop computers.	User inputs, page requests, form submissions, and displayed application data.
+Web Browsers	Latest stable versions	Provides users with access to the Khamarika platform through smartphones, tablets, laptops, and desktop computers.	User inputs, page requests, form submissions, and displayed application data.
 The PHP backend will interact with the MySQL database to manage application data. The frontend will communicate with the backend using standard web technologies. External services, including payment gateways, SMS gateways, and push notification services, will be integrated according to the final project requirements and available resources.
 
 ### 3.4 Communication Interfaces
@@ -374,7 +374,7 @@ REST / JSON: The back-end may use REST-based communication with JSON payloads en
 AJAX / Fetch API: Asynchronous communication between the frontend and PHP backend will be supported through AJAX or the JavaScript Fetch API. This will allow users to submit forms, retrieve information, and update selected interface components without requiring a complete page reload.
 Database Communication: The PHP backend will communicate with the MySQL database using secure database connectivity. Database operations will include inserting, retrieving, updating, and deleting user information, agricultural records, livestock data, appointments, products, orders, and financial records.
 SMS: If an SMS gateway is integrated, OTP codes and important notifications, such as appointment reminders and order updates, will be delivered through the selected SMS provider's API over HTTPS.
-Payment Gateway Communication: Online payments for consultations, marketplace purchases, Khamarikar shop orders, and premium subscriptions will be processed through the selected payment gateway. Payment requests and responses will be exchanged through secure HTTPS API communication. Payment callback notifications must be verified before updating transaction status.
+Payment Gateway Communication: Online payments for consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions will be processed through the selected payment gateway. Payment requests and responses will be exchanged through secure HTTPS API communication. Payment callback notifications must be verified before updating transaction status.
 Push Notifications: If a push notification service is integrated, notifications related to appointments, consultations, orders, and other platform activities will be delivered to supported user devices through the provider's HTTPS-based notification service.
 File Transfer: Agricultural images, livestock photographs, and relevant documents will be uploaded through HTTP/HTTPS. Users will also be able to download generated reports, invoices, and other platform documents.
 The system will require an active internet connection for normal operation. Communication failures and unavailable external services will be handled through appropriate error messages and retry mechanisms where applicable.
@@ -385,9 +385,9 @@ The system will require an active internet connection for normal operation. Comm
 ---
 
 4. Functional Requirements
-This section describes the functional requirements of the Khamarikar platform. It specifies the features and operations that the system must provide to its users, including farmers, poultry owners, cow owners, agricultural experts (Krishibid), veterinary doctors, buyers, sellers, and platform administrators.
+This section describes the functional requirements of the Khamarika platform. It specifies the features and operations that the system must provide to its users, including farmers, poultry owners, cow owners, agricultural experts (Krishibid), veterinary doctors, buyers, sellers, and platform administrators.
 4.1 User Registration and Authentication (FR-AUTH) — Must
-Description and priority: Every user must create an account and authenticate before accessing protected features of the Khamarikar platform. Users must register by providing the required personal information and selecting an appropriate user role. Krishibid and Veterinary Doctors must undergo Admin verification before accessing expert-specific functionalities. This feature group is Must because authentication and user identification are essential for secure platform access.
+Description and priority: Every user must create an account and authenticate before accessing protected features of the Khamarika platform. Users must register by providing the required personal information and selecting an appropriate user role. Krishibid and Veterinary Doctors must undergo Admin verification before accessing expert-specific functionalities. This feature group is Must because authentication and user identification are essential for secure platform access.
 Stimulus / response sequences: A new user opens the Khamarikar website → selects the registration option → chooses a user role → completes the registration form → submits the information → the system validates the submitted data → creates the account → the user logs in using registered credentials → the system grants access according to the assigned role.
 ID	Requirement	Priority	Source
 FR-AUTH-01	The system shall allow new users to register by providing their full name, mobile number, email address (if applicable), password, and user role.	Must	Project scope
@@ -797,5 +797,5 @@ The following AI tools were used in the preparation of this document and the ass
 
 ---
 
-*HealthBridge BD SRS v1.0 · UIU SAD Lab Sample Document · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
+*Khamarika SRS v1.0 · UIU SAD Lab Project · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
 *All persons, organisations, and data in this document are fictional and created solely for teaching purposes.*
