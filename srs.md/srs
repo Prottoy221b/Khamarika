@@ -98,34 +98,34 @@ G7 — Business Growth and Sustainability: Establish a sustainable digital agric
 ### 1.3 Definitions, Acronyms and Abbreviations
 1.3 Definitions, Acronyms and Abbreviations
 Term	Definition
-Khamarikar	A digital agriculture and livestock management platform that connects farmers, livestock owners, agricultural experts, veterinary doctors, buyers, and sellers.
-Farmer	A registered user who manages agricultural activities, including crop cultivation and related farm operations.
-Poultry Owner	A registered user who manages poultry farming activities, including bird records, production, and health management.
-Cow Owner	A registered user who manages cattle farming activities, including animal records, production, and health management.
-Krishibid	An agricultural expert who provides professional agricultural information, advice, and consultation to farmers.
-Veterinary Doctor	A qualified professional who provides veterinary consultation and healthcare-related services for livestock and poultry.
-Admin	An authorized system administrator responsible for managing users, monitoring platform activities, and maintaining overall system operations.
-Buyer	A platform user who purchases agricultural, livestock, or farming-related products through the marketplace.
-Seller	A platform user or business that lists and sells agricultural or livestock-related products through the marketplace.
-Marketplace	An online platform within Khamarikar where buyers and sellers can trade agricultural and livestock-related products.
-Own Shop	The dedicated online store operated by Khamarikar for selling its own agricultural products, medicines, fertilizers, and other farming supplies.
-Third-Party Seller	An external seller who uses the Khamarikar marketplace to list and sell products.
-Consultation	A professional advisory session between a user and a Krishibid or Veterinary Doctor.
-Commission	A predefined percentage of a transaction or service fee collected by Khamarikar as revenue.
-Premium Subscription	A paid subscription plan that provides users with additional features or services beyond the standard platform offerings.
-Dashboard	A personalized interface that displays relevant information, activities, and management options based on a user's role.
-AI	Artificial Intelligence — technology that enables computer systems to perform tasks that typically require human intelligence.
-SRS	Software Requirements Specification — a document describing the functional and non-functional requirements of a software system.
-FR	Functional Requirement — a specification describing a function or service that the system must provide.
-NFR	Non-Functional Requirement — a specification describing the quality attributes, constraints, or performance expectations of the system.
-UI	User Interface — the visual components through which users interact with the system.
-UX	User Experience — the overall experience a user has while interacting with the system.
-RBAC	Role-Based Access Control — a security mechanism that determines user permissions based on assigned roles.
-OTP	One-Time Password — a temporary verification code used to authenticate or verify a user.
-API	Application Programming Interface — a mechanism that allows different software systems to communicate with each other.
-DB	Database — an organized collection of data stored and managed electronically.
-RTM	Requirements Traceability Matrix — a document that links system requirements to their corresponding design elements and test cases.
-MoSCoW	A prioritization technique that categorizes requirements as Must have, Should have, Could have, and Won't have.
+Khamarika--	A digital agriculture and livestock management platform that connects farmers, livestock owners, agricultural experts, veterinary doctors, buyers, and sellers.
+Farmer--	A registered user who manages agricultural activities, including crop cultivation and related farm operations.
+Poultry Owner	--A registered user who manages poultry farming activities, including bird records, production, and health management.
+Cow Owner	--A registered user who manages cattle farming activities, including animal records, production, and health management.
+Krishibid--	An agricultural expert who provides professional agricultural information, advice, and consultation to farmers.
+Veterinary-- Doctor	A qualified professional who provides veterinary consultation and healthcare-related services for livestock and poultry.
+Admin--	An authorized system administrator responsible for managing users, monitoring platform activities, and maintaining overall system operations.
+Buyer	--A platform user who purchases agricultural, livestock, or farming-related products through the marketplace.
+Seller--	A platform user or business that lists and sells agricultural or livestock-related products through the marketplace.
+Marketplace	--An online platform within Khamarikar where buyers and sellers can trade agricultural and livestock-related products.
+Own Shop--	The dedicated online store operated by Khamarikar for selling its own agricultural products, medicines, fertilizers, and other farming supplies.
+Third-Party Seller--	An external seller who uses the Khamarikar marketplace to list and sell products.
+Consultation--	A professional advisory session between a user and a Krishibid or Veterinary Doctor.
+Commission--	A predefined percentage of a transaction or service fee collected by Khamarikar as revenue.
+Premium Subscription--	A paid subscription plan that provides users with additional features or services beyond the standard platform offerings.
+Dashboard--	A personalized interface that displays relevant information, activities, and management options based on a user's role.
+AI--	Artificial Intelligence — technology that enables computer systems to perform tasks that typically require human intelligence.
+SRS--	Software Requirements Specification — a document describing the functional and non-functional requirements of a software system.
+FR--	Functional Requirement — a specification describing a function or service that the system must provide.
+NFR--	Non-Functional Requirement — a specification describing the quality attributes, constraints, or performance expectations of the system.
+UI--	User Interface — the visual components through which users interact with the system.
+UX--	User Experience — the overall experience a user has while interacting with the system.
+RBAC--	Role-Based Access Control — a security mechanism that determines user permissions based on assigned roles.
+OTP--	One-Time Password — a temporary verification code used to authenticate or verify a user.
+API--	Application Programming Interface — a mechanism that allows different software systems to communicate with each other.
+DB--	Database — an organized collection of data stored and managed electronically.
+RTM--	Requirements Traceability Matrix — a document that links system requirements to their corresponding design elements and test cases.
+MoSCoW--	A prioritization technique that categorizes requirements as Must have, Should have, Could have, and Won't have.
 
 
 ### 1.4 References
