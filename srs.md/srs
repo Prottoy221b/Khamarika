@@ -84,11 +84,11 @@ Support offline operation without an internet connection.
 
 Business Goals:
 
-G1 — Consultation Commission: Generate revenue by collecting a predefined percentage of the consultation fees from appointments booked with Krishibid and Veterinary Doctors through the Khamarikar platform.
+G1 — Consultation Commission: Generate revenue by collecting a predefined percentage of the consultation fees from appointments booked with Krishibid and Veterinary Doctors through the Khamarika platform.
 G2 — Marketplace Commission: Generate revenue by collecting a predefined percentage of successful sales transactions when farmers, poultry owners, and cow owners sell their agricultural and livestock products through the marketplace.
-G3 — Own Shop Revenue: Generate direct revenue by selling agricultural products, including fertilizers, medicines, and other farming-related products through Khamarikar's own online shop.
+G3 — Own Shop Revenue: Generate direct revenue by selling agricultural products, including fertilizers, medicines, and other farming-related products through Khamarika's own online shop.
 G4 — Premium Subscription Revenue: Generate recurring revenue by offering premium subscription plans that provide users with additional features, services, and benefits beyond the standard version.
-G5 — Advertisement Revenue: Generate additional revenue by providing advertising opportunities to relevant businesses, brands, and agricultural product suppliers within the Khamarikar platform.
+G5 — Advertisement Revenue: Generate additional revenue by providing advertising opportunities to relevant businesses, brands, and agricultural product suppliers within the Khamarika platform.
 G6 — Third-Party Seller Commission: Generate revenue by collecting a predefined percentage of sales made by third-party sellers who list and sell products such as fertilizers, agricultural medicines, seeds, and other farming-related products through the platform.
 G7 — Business Growth and Sustainability: Establish a sustainable digital agricultural business model by combining consultation commissions, marketplace transactions, direct product sales, premium subscriptions, and advertising revenue.
 
@@ -107,11 +107,11 @@ Veterinary-- Doctor	A qualified professional who provides veterinary consultatio
 Admin--	An authorized system administrator responsible for managing users, monitoring platform activities, and maintaining overall system operations.
 Buyer	--A platform user who purchases agricultural, livestock, or farming-related products through the marketplace.
 Seller--	A platform user or business that lists and sells agricultural or livestock-related products through the marketplace.
-Marketplace	--An online platform within Khamarikar where buyers and sellers can trade agricultural and livestock-related products.
-Own Shop--	The dedicated online store operated by Khamarikar for selling its own agricultural products, medicines, fertilizers, and other farming supplies.
-Third-Party Seller--	An external seller who uses the Khamarikar marketplace to list and sell products.
+Marketplace	--An online platform within Khamarika where buyers and sellers can trade agricultural and livestock-related products.
+Own Shop--	The dedicated online store operated by Khamarika for selling its own agricultural products, medicines, fertilizers, and other farming supplies.
+Third-Party Seller--	An external seller who uses the Khamarika marketplace to list and sell products.
 Consultation--	A professional advisory session between a user and a Krishibid or Veterinary Doctor.
-Commission--	A predefined percentage of a transaction or service fee collected by Khamarikar as revenue.
+Commission--	A predefined percentage of a transaction or service fee collected by Khamarika as revenue.
 Premium Subscription--	A paid subscription plan that provides users with additional features or services beyond the standard platform offerings.
 Dashboard--	A personalized interface that displays relevant information, activities, and management options based on a user's role.
 AI--	Artificial Intelligence — technology that enables computer systems to perform tasks that typically require human intelligence.
@@ -131,11 +131,11 @@ MoSCoW--	A prioritization technique that categorizes requirements as Must have, 
 ### 1.4 References
 
 1.4 References
-The following references provide the foundational information, guidelines, and technical standards used in the analysis, specification, and development of the Khamarikar platform.
-Project Team — Khamarikar Project Proposal, including the project objectives, proposed features, business model, and system scope.
+The following references provide the foundational information, guidelines, and technical standards used in the analysis, specification, and development of the Khamarika platform.
+Project Team — Khamarika Project Proposal, including the project objectives, proposed features, business model, and system scope.
 Project Team — Stakeholder Interview Records: Interviews with farmers, poultry owners, and cow owners regarding their farming activities, management challenges, and digital service requirements. (Add actual interview dates.)
 Project Team — Expert Interview Records: Interviews with Krishibid and Veterinary Doctors regarding agricultural consultation, livestock health management, and appointment-related requirements. (Add actual interview dates.)
-Project Team — Stakeholder Survey: Questionnaire responses collected from potential Khamarikar users regarding agricultural services, farm management, marketplace requirements, and digital platform preferences. (Add survey date and number of respondents, if conducted.)
+Project Team — Stakeholder Survey: Questionnaire responses collected from potential Khamarika users regarding agricultural services, farm management, marketplace requirements, and digital platform preferences. (Add survey date and number of respondents, if conducted.)
 Bangladesh Bureau of Statistics (BBS) — Yearbook of Agricultural Statistics of Bangladesh 2024. Bangladesh Bureau of Statistics, 2025.
 Department of Agricultural Extension (DAE), Bangladesh — Agricultural Extension Manual. Ministry of Agriculture, Government of the People's Republic of Bangladesh.
 Department of Livestock Services (DLS), Bangladesh — National Guidelines on Good Livestock Production Practices. Government of the People's Republic of Bangladesh.
@@ -143,17 +143,17 @@ Bangladesh Agricultural Research Council (BARC) — Bangladesh Journal of Agricu
 IEEE — IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications.
 ISO/IEC/IEEE — ISO/IEC/IEEE 29148:2018: Systems and Software Engineering — Life Cycle Processes — Requirements Engineering.
 OWASP Foundation — OWASP Top 10: Web Application Security Risks. https://owasp.org/www-project-top-ten/
-Payment Service Provider Documentation — Official API and integration documentation of the payment service providers selected for Khamarikar, if online payment integration is included.
-Project Team — Khamarikar UI/UX Design and Prototype Documentation, including interface designs, user flows, and system models. (Add the actual Figma or prototype link when available.)
+Payment Service Provider Documentation — Official API and integration documentation of the payment service providers selected for Khamarika, if online payment integration is included.
+Project Team — Khamarika UI/UX Design and Prototype Documentation, including interface designs, user flows, and system models. (Add the actual Figma or prototype link when available.)
 
 ---
 
 1.5 Overview
 The remainder of this document is organized as follows:
 
-Section 2 — Overall Description provides a general overview of the Khamarikar platform, including its product perspective, major functions, user classes and characteristics, operating environment, design and implementation constraints, and assumptions and dependencies.
-Section 3 — External Interface Requirements describes how Khamarikar interacts with users, hardware, external software systems, and communication networks. It includes the requirements for user interfaces, hardware interfaces, software interfaces, and communication interfaces.
-Section 4 — Functional Requirements specifies the detailed functional requirements of Khamarikar, covering user management, farm management, crop and livestock management, disease and health management, expert consultation, appointment management, marketplace operations, product management, accounting, reporting, and administrative functionalities.
+Section 2 — Overall Description provides a general overview of the Khamarika platform, including its product perspective, major functions, user classes and characteristics, operating environment, design and implementation constraints, and assumptions and dependencies.
+Section 3 — External Interface Requirements describes how Khamarika interacts with users, hardware, external software systems, and communication networks. It includes the requirements for user interfaces, hardware interfaces, software interfaces, and communication interfaces.
+Section 4 — Functional Requirements specifies the detailed functional requirements of Khamarika, covering user management, farm management, crop and livestock management, disease and health management, expert consultation, appointment management, marketplace operations, product management, accounting, reporting, and administrative functionalities.
 Section 5 — Non-Functional Requirements defines the quality attributes and operational expectations of the system, including performance, security, usability, reliability, availability, maintainability, scalability, and compatibility.
 Section 6 — Other Requirements covers additional system requirements related to data retention, backup and recovery, legal and regulatory compliance, data migration, and user training.
 Appendix A — Analysis and Design Models contains the system analysis and design diagrams, including the context diagram, Data Flow Diagrams (DFD), Use Case Diagram and descriptions, Activity Diagrams, Class Diagram, Sequence Diagrams, State Machine Diagrams, and Entity Relationship Diagram (ERD).
@@ -201,7 +201,7 @@ The platform is accessible via a React Native mobile app (Android and iOS) for p
               └──────────────────────────────┘
 
 2.2 Product Functions
-The following section provides a summary of the major and supporting functions that the Khamarikar platform is expected to provide.
+The following section provides a summary of the major and supporting functions that the Khamarika platform is expected to provide.
 Major Functions:
 ID	Function	Description
 F1	User Registration and Authentication	Allows users to register, log in, and access the platform according to their assigned roles and permissions.
@@ -213,7 +213,7 @@ F6	Disease and Health Management	Provides agricultural and livestock-related dis
 F7	Expert Discovery and Consultation	Allows users to find and connect with Krishibid and Veterinary Doctors for professional consultation.
 F8	Appointment Management	Allows users and experts to request, schedule, manage, and track consultation appointments.
 F9	Agricultural Marketplace	Allows users to buy and sell agricultural and livestock-related products through an integrated marketplace.
-F10	Own Shop Management	Allows customers to browse and purchase fertilizers, agricultural medicines, and other farming-related products directly from Khamarikar.
+F10	Own Shop Management	Allows customers to browse and purchase fertilizers, agricultural medicines, and other farming-related products directly from Khamarika.
 F11	Product and Seller Management	Allows third-party sellers to list and manage their products and enables administrators to monitor seller activities.
 F12	Accounting and Financial Management	Allows farmers and livestock owners to record farming-related income, expenses, and other financial transactions.
 F13	Reporting and Analytics	Generates reports and summaries to help users monitor farming activities and financial performance.
@@ -233,7 +233,7 @@ Poultry Owner	An individual or business owner involved in poultry farming who us
 Cow Owner	An individual or business owner involved in cattle farming who uses the platform to maintain cattle records, monitor livestock activities, access veterinary assistance, and manage farm-related information.	Low to Medium. Requires an intuitive interface for managing livestock information and farming records.	Daily to weekly, depending on livestock management activities.
 Krishibid	An agricultural expert who provides professional agricultural advice and consultation to farmers through the platform. Uses the system to manage professional profiles, consultation requests, appointments, and related services.	Medium. Comfortable with digital communication, profile management, and appointment scheduling.	Daily or several times per week, depending on consultation requests.
 Veterinary Doctor	A qualified veterinary professional who provides consultation and livestock healthcare-related assistance to poultry and cow owners. Uses the platform to manage professional profiles, consultation requests, and appointments.	Medium. Comfortable with digital communication, professional profile management, and appointment handling.	Daily or several times per week, depending on consultation requests.
-Buyer	A registered user who browses, searches, and purchases agricultural, livestock, and farming-related products through the marketplace or Khamarikar's own shop.	Low to Medium. Requires a simple shopping interface with clear product information and an easy purchasing process.	Weekly to monthly, depending on purchasing needs.
+Buyer	A registered user who browses, searches, and purchases agricultural, livestock, and farming-related products through the marketplace or Khamarika's own shop.	Low to Medium. Requires a simple shopping interface with clear product information and an easy purchasing process.	Weekly to monthly, depending on purchasing needs.
 Seller	An individual or business that lists and sells agricultural or livestock-related products through the marketplace. Uses the system to manage product listings, prices, and sales-related activities.	Medium. Requires familiarity with product management, order handling, and marketplace operations.	Daily or several times per week, depending on sales activities.
 Platform Admin	An authorized administrator responsible for managing user accounts, verifying experts, monitoring marketplace activities, managing products and advertisements, handling complaints, and overseeing overall platform operations.	High. Requires advanced knowledge of the system's administrative features and management tools.	Daily.
 
@@ -242,7 +242,7 @@ Platform Admin	An authorized administrator responsible for managing user account
 ---
 
 2.4 Operating Environment
-Khamarikar will operate as a web-based digital agriculture and livestock management platform. The system will be accessible through smartphones, tablets, laptops, and desktop computers using modern web browsers.
+Khamarika will operate as a web-based digital agriculture and livestock management platform. The system will be accessible through smartphones, tablets, laptops, and desktop computers using modern web browsers.
 Layer	Technologies / Specifications
 Frontend	HTML5, CSS3, JavaScript
 Backend	PHP
@@ -258,22 +258,22 @@ Network	Internet connection required to access the platform
 External Services	Payment gateway, SMS gateway, and notification services, depending on selected integrations
 The platform will provide a responsive and user-friendly interface to accommodate users with different levels of technical experience and devices with varying screen sizes. XAMPP will be used as the local development environment for running the PHP application and MySQL database during development and testing.
 2.5 Design and Implementation Constraints
-The design and implementation of Khamarikar will be subject to the following constraints:
+The design and implementation of Khamarika will be subject to the following constraints:
 Fixed Technology Stack: The frontend must be developed using HTML5, CSS3, and JavaScript. PHP must be used for backend development, and MySQL must be used as the Database Management System (DBMS). XAMPP will be used as the local development environment. Any changes to the selected technology stack must be approved by the Course Teacher.
-Language Requirement: Bangla will be the primary language of Khamarikar, as the platform is primarily intended for farmers and livestock owners in Bangladesh. Major user interface elements, navigation labels, instructions, notifications, and system messages must be presented in Bangla. English language support will not be mandatory for the initial version. Technical
+Language Requirement: Bangla will be the primary language of Khamarika, as the platform is primarily intended for farmers and livestock owners in Bangladesh. Major user interface elements, navigation labels, instructions, notifications, and system messages must be presented in Bangla. English language support will not be mandatory for the initial version. Technical
 terms, scientific disease names, and medicine names may retain their English terminology where necessary.
-Web-Based Platform: Khamarikar must be developed as a web-based application accessible through modern web browsers on smartphones, tablets, laptops, and desktop computers.
+Web-Based Platform: Khamarika must be developed as a web-based application accessible through modern web browsers on smartphones, tablets, laptops, and desktop computers.
 Responsive Design: The user interface must adapt to different screen sizes and resolutions. Particular attention must be given to smartphone usability, considering that many farmers and livestock owners may primarily access the platform through mobile devices.
 Browser Compatibility: The system must support the latest stable versions of commonly used web browsers, including Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari.
 Internet Dependency: An active internet connection will be required to access the platform and use its online services. Full offline functionality will not be supported in the initial version.
 Data Security and Privacy: The system must protect users' personal information, agricultural records, livestock health information, financial records, and transaction details. Access to sensitive information must be controlled according to user roles.
 Payment Security: If online payment facilities are implemented, payment processing must follow the applicable requirements of the selected payment service provider and relevant regulations in Bangladesh. Sensitive payment credentials must not be stored directly by the platform.
 Budget Constraint: Initially, the project will be developed with a budget of BDT 0. The development team will prioritize free and open-source technologies, tools, and services. Any paid services or integrations may be considered in future phases, subject to budget availability and approval from the relevant stakeholders.
-Academic Project Constraint: Khamarikar is an academic project and must be developed within the available time, technical skills, team resources, and facilities. The development process and final deliverables must comply with the requirements and guidelines provided by the Course Teacher.
+Academic Project Constraint: Khamarika is an academic project and must be developed within the available time, technical skills, team resources, and facilities. The development process and final deliverables must comply with the requirements and guidelines provided by the Course Teacher.
 Project Deadline: All development, testing, documentation, and final submission activities must be completed within the deadline specified by the Course Teacher.
 2.6 Assumptions and Dependencies
 Assumptions:
-A1 — Farmers, poultry owners, and cow owners will have access to a smartphone, tablet, or computer with a modern web browser to access the Khamarikar platform.
+A1 — Farmers, poultry owners, and cow owners will have access to a smartphone, tablet, or computer with a modern web browser to access the Khamarika platform.
 A2 — All users will have access to an active internet connection while using the platform. Offline functionality is not included in the initial version.
 A3 — Users will provide accurate personal, agricultural, and livestock-related information during registration and while using the platform.
 A4 — Krishibid and Veterinary Doctors will provide valid professional information and relevant qualifications during registration. Manual verification by the Admin will be acceptable for the academic prototype; integration with external government verification APIs is not planned.
@@ -281,7 +281,7 @@ A5 — Users will have sufficient understanding of Bangla to interact with the p
 A6 — The project team will have access to the necessary development tools and resources, including HTML5, CSS3, JavaScript, PHP, MySQL, and XAMPP, throughout the development process.
 A7 — Farmers, livestock owners, experts, buyers, and sellers will be willing to use the platform for agricultural activities, expert consultations, and buying and selling agricultural and livestock-related products.
 Dependencies:
-D1 — A PHP-compatible web hosting service must be available before deploying Khamarikar for online access. XAMPP will be used for local development and testing.
+D1 — A PHP-compatible web hosting service must be available before deploying Khamarika for online access. XAMPP will be used for local development and testing.
 D2 — A MySQL database environment must be configured and accessible before implementing the core application features that require persistent data storage.
 D3 — Payment gateway sandbox credentials and integration documentation must be obtained and tested before implementing and testing online payment functionality. Live payment processing is not required for the initial academic prototype.
 D4 — The Course Teacher's instructions, project evaluation criteria, and submission deadlines must be available to guide the development and delivery of the academic project.
@@ -298,8 +298,8 @@ D6 — Push Notifications	Student 1
 
 3. External Interface Requirements
 3.1 User Interfaces
-Khamarikar will provide a responsive and user-friendly web interface for farmers, poultry owners, cow owners, Krishibid, Veterinary Doctors, buyers, sellers, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
-The following screens are planned for the Khamarikar platform:
+Khamarika will provide a responsive and user-friendly web interface for farmers, poultry owners, cow owners, Krishibid, Veterinary Doctors, buyers, sellers, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
+The following screens are planned for the Khamarika platform:
 Screen	User(s)	Key Design Requirements
 Splash / Welcome Page	All	Platform logo, welcome message, brief introduction, and navigation options for registration and login.
 User Registration	All	Registration form containing name, mobile number, email (if applicable), password, and user role selection.
@@ -389,7 +389,7 @@ The system will require an active internet connection for normal operation. Comm
 This section describes the functional requirements of the Khamarika platform. It specifies the features and operations that the system must provide to its users, including farmers, poultry owners, cow owners, agricultural experts (Krishibid), veterinary doctors, buyers, sellers, and platform administrators.
 4.1 User Registration and Authentication (FR-AUTH) — Must
 Description and priority: Every user must create an account and authenticate before accessing protected features of the Khamarika platform. Users must register by providing the required personal information and selecting an appropriate user role. Krishibid and Veterinary Doctors must undergo Admin verification before accessing expert-specific functionalities. This feature group is Must because authentication and user identification are essential for secure platform access.
-Stimulus / response sequences: A new user opens the Khamarikar website → selects the registration option → chooses a user role → completes the registration form → submits the information → the system validates the submitted data → creates the account → the user logs in using registered credentials → the system grants access according to the assigned role.
+Stimulus / response sequences: A new user opens the Khamarika website → selects the registration option → chooses a user role → completes the registration form → submits the information → the system validates the submitted data → creates the account → the user logs in using registered credentials → the system grants access according to the assigned role.
 ID	Requirement	Priority	Source
 FR-AUTH-01	The system shall allow new users to register by providing their full name, mobile number, email address (if applicable), password, and user role.	Must	Project scope
 FR-AUTH-02	The system shall allow users to register under the roles of Farmer, Poultry Owner, Cow Owner, Krishibid, Veterinary Doctor, Buyer, or Seller.	Must	Project scope
@@ -411,7 +411,7 @@ FR-PROFILE-04	The system shall maintain separate profile information for farmers
 FR-PROFILE-05	The system shall allow Krishibid and Veterinary Doctors to provide their professional qualifications and relevant experience.	Must	Project scope
 FR-PROFILE-06	The system shall allow administrators to review and verify professional information submitted by Krishibid and Veterinary Doctors.	Must	Admin management requirement
 4.3 Crop Management (FR-CROP) — Must
-Description and priority: This feature allows farmers to maintain and manage information about their crops and agricultural activities. Farmers will be able to record crop details, monitor growth stages, and maintain information about fertilizer application, irrigation, pesticide usage, and other farming activities. This feature group is Must because crop management is one of the primary services of Khamarikar.
+Description and priority: This feature allows farmers to maintain and manage information about their crops and agricultural activities. Farmers will be able to record crop details, monitor growth stages, and maintain information about fertilizer application, irrigation, pesticide usage, and other farming activities. This feature group is Must because crop management is one of the primary services of Khamarika.
 Stimulus / response sequences: A farmer logs in → opens the Crop Management section → selects Add Crop → enters crop information → saves the record → the system stores the information → the farmer can view, update, or delete the crop record and monitor its progress.
 ID	Requirement	Priority	Source
 FR-CROP-01	The system shall allow farmers to add, update, and delete crop records.	Must	Project scope
@@ -429,7 +429,7 @@ FR-POULTRY-03	The system shall allow poultry owners to maintain records of feed 
 FR-POULTRY-04	The system shall allow poultry owners to record poultry health conditions, vaccination information, and disease-related incidents.	Must	Project scope
 FR-POULTRY-05	The system shall allow poultry owners to view their previous poultry management records.	Should	Project scope
 4.5 Cattle Management (FR-CATTLE) — Must
-Description and priority: This feature allows cow owners to maintain and manage cattle-related information. Users will be able to record cattle identification, breed, age, feeding, milk production, breeding, vaccination, and medical history. This feature group is Must because cattle management is an essential component of the Khamarikar platform.
+Description and priority: This feature allows cow owners to maintain and manage cattle-related information. Users will be able to record cattle identification, breed, age, feeding, milk production, breeding, vaccination, and medical history. This feature group is Must because cattle management is an essential component of the Khamarika platform.
 Stimulus / response sequences: A cow owner logs in → opens Cattle Management → selects Add Cattle → enters cattle information → saves the record → the system stores the information → the owner can update cattle details and maintain feeding, production, breeding, and health records.
 ID	Requirement	Priority	Source
 FR-CATTLE-01	The system shall allow cow owners to add, update, and manage cattle information.	Must	Project scope
@@ -447,7 +447,7 @@ FR-DISEASE-03	The system shall display relevant information about disease sympto
 FR-DISEASE-04	The system shall allow users to search for specific disease and health-related information.	Should	Project scope
 FR-DISEASE-05	The system shall allow administrators to add, update, and manage disease-related information.	Must	Admin management requirement
 4.7 Expert Discovery and Consultation (FR-EXPERT) — Must
-Description and priority: This feature allows farmers, poultry owners, and cow owners to discover and connect with relevant agricultural experts and veterinary doctors. Users will be able to search for experts based on expertise, specialization, and location, view professional profiles, and submit consultation requests. This feature group is Must because expert support is a core service of Khamarikar.
+Description and priority: This feature allows farmers, poultry owners, and cow owners to discover and connect with relevant agricultural experts and veterinary doctors. Users will be able to search for experts based on expertise, specialization, and location, view professional profiles, and submit consultation requests. This feature group is Must because expert support is a core service of Khamarika.
 Stimulus / response sequences: A user logs in → opens the Expert Consultation section → selects Krishibid or Veterinary Doctor → searches or filters available experts → views an expert profile → selects an expert → submits a consultation request → the expert receives the request and can manage it.
 ID	Requirement	Priority	Source
 FR-EXPERT-01	The system shall allow farmers to search for and view available Krishibid profiles.	Must	Project scope
@@ -477,15 +477,15 @@ FR-MARKETPLACE-04	The system shall allow buyers to search and filter products by
 FR-MARKETPLACE-05	The system shall allow buyers to view detailed product information before making a purchase.	Must	Project scope
 FR-MARKETPLACE-06	The system shall allow buyers to place orders for available marketplace products.	Must	Project scope
 FR-MARKETPLACE-07	The system shall allow buyers and sellers to view their respective order information and order status.	Must	Project scope
-4.10 Khamarikar Own Shop Management (FR-SHOP) — Must
-Description and priority: This feature provides a dedicated online shop where Khamarikar directly manages and sells agricultural supplies, medicines, fertilizers, and other relevant products. Administrators will manage product information, categories, pricing, and stock, while users will be able to browse and purchase available products. This feature group is Must because Khamarikar's own shop is a separate business component of the platform.
-Stimulus / response sequences: An administrator opens the Shop Management dashboard → adds or updates a product → provides product details and stock information → saves the changes → the product becomes available in the Khamarikar shop → a user browses the shop → selects a product → places an order → the system records the order.
+4.10 Khamarika Own Shop Management (FR-SHOP) — Must
+Description and priority: This feature provides a dedicated online shop where Khamarika directly manages and sells agricultural supplies, medicines, fertilizers, and other relevant products. Administrators will manage product information, categories, pricing, and stock, while users will be able to browse and purchase available products. This feature group is Must because Khamarika's own shop is a separate business component of the platform.
+Stimulus / response sequences: An administrator opens the Shop Management dashboard → adds or updates a product → provides product details and stock information → saves the changes → the product becomes available in the Khamarika shop → a user browses the shop → selects a product → places an order → the system records the order.
 ID	Requirement	Priority	Source
-FR-SHOP-01	The system shall provide a dedicated online shop for products managed and sold directly by Khamarikar.	Must	Project scope
-FR-SHOP-02	The system shall allow administrators to add, update, and remove products from the Khamarikar shop.	Must	Project scope
+FR-SHOP-01	The system shall provide a dedicated online shop for products managed and sold directly by Khamarika.	Must	Project scope
+FR-SHOP-02	The system shall allow administrators to add, update, and remove products from the Khamarika shop.	Must	Project scope
 FR-SHOP-03	The system shall allow administrators to manage product categories, prices, descriptions, and available stock.	Must	Project scope
-FR-SHOP-04	The system shall allow users to browse and purchase products from the Khamarikar shop.	Must	Project scope
-FR-SHOP-05	The system shall maintain order records for products purchased from the Khamarikar shop.	Must	Project scope
+FR-SHOP-04	The system shall allow users to browse and purchase products from the Khamarika shop.	Must	Project scope
+FR-SHOP-05	The system shall maintain order records for products purchased from the Khamarika shop.	Must	Project scope
 4.11 Accounting and Financial Management (FR-ACCOUNTING) — Must
 Description and priority: This feature allows farmers, poultry owners, and cow owners to maintain financial records related to their agricultural and livestock activities. Users will be able to record income and expenses, categorize financial transactions, view transaction history, and calculate their financial performance. This feature group is Must because financial record management helps users monitor the economic performance of their farming activities.
 Stimulus / response sequences: A user opens the Accounting section → selects Add Income or Add Expense → enters the amount, category, date, and relevant description → saves the transaction → the system stores the record and recalculates the financial summary → the user views the updated financial information.
@@ -505,7 +505,7 @@ FR-REPORT-03	The system shall provide visual representations of relevant records
 FR-REPORT-04	The system shall allow users to select a date range when generating reports.	Should	Project scope
 FR-REPORT-05	The system shall allow users to download or print available reports.	Should	Project scope
 4.13 Premium Subscription Management (FR-SUBSCRIPTION) — Should
-Description and priority: This feature allows users to access additional platform services through paid subscription plans. Users will be able to view available plans, compare their benefits, purchase or renew subscriptions, and monitor subscription status. Administrators will manage subscription plans and associated features. This feature group is Should because premium subscriptions provide additional business and revenue opportunities for Khamarikar.
+Description and priority: This feature allows users to access additional platform services through paid subscription plans. Users will be able to view available plans, compare their benefits, purchase or renew subscriptions, and monitor subscription status. Administrators will manage subscription plans and associated features. This feature group is Should because premium subscriptions provide additional business and revenue opportunities for Khamarika.
 Stimulus / response sequences: A user opens the Premium Subscription section → views available plans and benefits → selects a preferred plan → proceeds to payment → completes the payment process → the system verifies the transaction → activates the subscription → displays the subscription status and expiry date.
 ID	Requirement	Priority	Source
 FR-SUBSCRIPTION-01	The system shall provide premium subscription plans with defined features and pricing.	Should	Project scope
@@ -514,7 +514,7 @@ FR-SUBSCRIPTION-03	The system shall allow users to purchase or renew a premium s
 FR-SUBSCRIPTION-04	The system shall maintain users' subscription information, including subscription status, start date, and expiry date.	Should	Project scope
 FR-SUBSCRIPTION-05	The system shall provide premium features according to the user's active subscription plan.	Should	Project scope
 4.14 Advertisement Management (FR-ADVERTISEMENT) — Could
-Description and priority: This feature allows platform administrators to manage advertisements displayed on Khamarikar. Administrators will be able to create, update, remove, and control advertisements based on their content and display periods. Active advertisements will appear in designated areas of the platform. This feature group is Could because advertisement management is an additional platform revenue opportunity rather than a core agricultural management function.
+Description and priority: This feature allows platform administrators to manage advertisements displayed on Khamarika. Administrators will be able to create, update, remove, and control advertisements based on their content and display periods. Active advertisements will appear in designated areas of the platform. This feature group is Could because advertisement management is an additional platform revenue opportunity rather than a core agricultural management function.
 Stimulus / response sequences: An administrator opens Advertisement Management → selects Add Advertisement → enters the advertisement title, description, image, and display period → saves the advertisement → the system stores the information → displays the advertisement during its active period.
 ID	Requirement	Priority	Source
 FR-ADVERTISEMENT-01	The system shall allow administrators to create, update, and remove advertisements displayed on the platform.	Could	Project scope
@@ -522,16 +522,16 @@ FR-ADVERTISEMENT-02	The system shall allow administrators to manage advertisemen
 FR-ADVERTISEMENT-03	The system shall display active advertisements in designated areas of the platform.	Could	Project scope
 FR-ADVERTISEMENT-04	The system shall allow administrators to manage advertisement status and visibility.	Could	Project scope
 4.15 Payment Management (FR-PAYMENT) — Must
-Description and priority: This feature manages online payment transactions for eligible services offered through Khamarikar. Users will be able to make payments for expert consultations, marketplace purchases, Khamarikar shop orders, and premium subscriptions through an integrated payment gateway. The system will record transaction details and update relevant service or order statuses based on payment confirmation. This feature group is Must because online payment is an important part of the platform's business model.
+Description and priority: This feature manages online payment transactions for eligible services offered through Khamarika. Users will be able to make payments for expert consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions through an integrated payment gateway. The system will record transaction details and update relevant service or order statuses based on payment confirmation. This feature group is Must because online payment is an important part of the platform's business model.
 Stimulus / response sequences: A user selects a paid service or product → proceeds to checkout → selects an available payment method → the system initiates a payment request through the payment gateway → the user completes the payment → the gateway returns the transaction result → the system verifies the payment status → updates the relevant transaction, order, appointment, or subscription information → notifies the user.
 ID	Requirement	Priority	Source
-FR-PAYMENT-01	The system shall allow users to make online payments for eligible services, including expert consultations, marketplace purchases, Khamarikar shop orders, and premium subscriptions.	Must	Project scope
+FR-PAYMENT-01	The system shall allow users to make online payments for eligible services, including expert consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions.	Must	Project scope
 FR-PAYMENT-02	The system shall communicate with the selected payment gateway to initiate and process payment transactions.	Must	Project scope
 FR-PAYMENT-03	The system shall record transaction details, including transaction reference, payment amount, date, and payment status.	Must	Project scope
 FR-PAYMENT-04	The system shall update the relevant order, appointment, or subscription status after successful payment confirmation.	Must	Payment processing requirement
 FR-PAYMENT-05	The system shall notify users about successful, failed, or pending payment transactions.	Must	Project scope
 4.16 Notification Management (FR-NOTIFICATION) — Should
-Description and priority: This feature provides users with notifications about important activities and updates within the Khamarikar platform. Notifications will cover appointment activities, order status changes, payments, subscriptions, and other relevant events. The platform will support in-app notifications and may integrate SMS or push notification services where available. This feature group is Should because it improves communication and user awareness.
+Description and priority: This feature provides users with notifications about important activities and updates within the Khamarika platform. Notifications will cover appointment activities, order status changes, payments, subscriptions, and other relevant events. The platform will support in-app notifications and may integrate SMS or push notification services where available. This feature group is Should because it improves communication and user awareness.
 Stimulus / response sequences: An important platform event occurs → the system identifies the relevant user → generates a notification → delivers the notification through the available notification channel → the user views the notification.
 ID	Requirement	Priority	Source
 FR-NOTIFICATION-01	The system shall provide notifications about important platform activities.	Should	Project scope
@@ -540,7 +540,7 @@ FR-NOTIFICATION-03	The system shall notify buyers and sellers about relevant ord
 FR-NOTIFICATION-04	The system shall provide relevant subscription and payment notifications.	Should	Project scope
 FR-NOTIFICATION-05	The system shall support in-platform notifications and, where integrated, SMS or push notifications.	Should	Project scope
 4.17 Admin Dashboard and Platform Management (FR-ADMIN) — Must
-Description and priority: This feature provides administrators with centralized control over the Khamarikar platform. Administrators will be able to manage user accounts, verify expert profiles, monitor marketplace activities, manage Khamarikar shop products, control subscription plans and advertisements, and review platform-related records. This feature group is Must because administrative control is essential for maintaining platform operations and managing user activities.
+Description and priority: This feature provides administrators with centralized control over the Khamarika platform. Administrators will be able to manage user accounts, verify expert profiles, monitor marketplace activities, manage Khamarika shop products, control subscription plans and advertisements, and review platform-related records. This feature group is Must because administrative control is essential for maintaining platform operations and managing user activities.
 Stimulus / response sequences: An administrator logs in → opens the Admin Dashboard → selects a management section → views relevant platform information → performs an administrative action, such as verifying an expert, managing a user account, or updating a product → the system validates the action → updates the relevant information → displays the result.
 ID	Requirement	Priority	Source
 FR-ADMIN-01	The system shall provide a dedicated dashboard for platform administrators.	Must	Project scope
@@ -596,7 +596,7 @@ NFR-SCL-03	Scalability	The system architecture shall allow additional functional
 NFR-SCL-04	Scalability	The database shall use appropriate indexes on frequently searched fields, including user identifiers, product categories, product names, appointment dates, and transaction references, where applicable.
 
 5.1 Security and Privacy — STRIDE-lite Analysis
-Guidance: STRIDE is a threat modelling framework used to identify potential security threats. It includes Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege. The following table identifies potential security threats associated with important Khamarikar use cases and describes the corresponding mitigation strategies. Each mitigation is linked to relevant Functional Requirements (FR) or Non-Functional Requirements (NFR).
+Guidance: STRIDE is a threat modelling framework used to identify potential security threats. It includes Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege. The following table identifies potential security threats associated with important Khamarika use cases and describes the corresponding mitigation strategies. Each mitigation is linked to relevant Functional Requirements (FR) or Non-Functional Requirements (NFR).
 Use Case	Threat Type (STRIDE)	Threat Description	Mitigation	Requirement ID
 User Login	Spoofing	An attacker attempts to access another user's account by guessing or using stolen login credentials.	Store passwords using secure password hashing, restrict repeated failed login attempts, use HTTPS, and validate user credentials before granting access.	FR-AUTH-04, FR-AUTH-05, NFR-SEC-01, NFR-SEC-03, NFR-SEC-10
 Marketplace Product Purchase	Tampering	A malicious buyer modifies the product price or quantity in a client-side request to pay less than the actual product price.	Retrieve product prices and availability from the database and calculate the final order amount on the server side. Never trust price information submitted directly by the client.	FR-MARKETPLACE-03, FR-MARKETPLACE-06, FR-PAYMENT-01, NFR-SEC-02, NFR-SEC-09
@@ -637,11 +637,11 @@ The platform shall restrict access to personal and professional information acco
 Krishibid and Veterinary Doctors shall provide relevant professional qualifications and supporting information for Admin verification before accessing expert-specific services.
 Expert consultation services shall be provided by appropriately qualified professionals. The platform shall not represent itself as a replacement for professional agricultural advice, physical veterinary examinations, or other necessary professional services.
 Online payment processing shall follow the applicable requirements of Bangladesh Bank and the selected payment service provider.
-Marketplace and Khamarikar shop operations shall follow applicable consumer protection, e-commerce, product information, and transaction-related requirements in Bangladesh.
+Marketplace and Khamarika shop operations shall follow applicable consumer protection, e-commerce, product information, and transaction-related requirements in Bangladesh.
 The platform shall follow applicable Bangladesh laws and regulations concerning personal data protection, information security, electronic transactions, and financial record management.
 The platform shall not store sensitive payment credentials, such as users' mobile financial service PINs or OTPs, directly in its database.
 6.4 Data Migration
-Data migration shall not be applicable to the initial version (v1.0) of Khamarikar because the platform is being developed as a new independent system without an existing predecessor application.
+Data migration shall not be applicable to the initial version (v1.0) of Khamarika because the platform is being developed as a new independent system without an existing predecessor application.
 No migration of historical user accounts, agricultural records, livestock information, marketplace listings, or financial records shall be required during the initial deployment.
 If data migration becomes necessary in future versions, the system shall support transferring relevant records through a validated and documented migration process while maintaining data integrity.
 6.5 Training Requirements
@@ -653,7 +653,7 @@ Buyer and Seller Onboarding: Buyers shall receive guidance on browsing products,
 Admin Onboarding: Platform administrators shall receive training on user account management, expert verification, marketplace moderation, shop management, payment monitoring, advertisement management, and platform administration.
 Training Materials: The platform shall provide basic user guidance through help pages, instructions, or user documentation in Bangla. Additional training materials may be provided when required.
 6.6 Language and Localization
-Bangla shall be the primary language of the Khamarikar platform.
+Bangla shall be the primary language of the Khamarika platform.
 All major user interface elements, including navigation menus, buttons, form labels, instructions, and error messages, shall be displayed in Bangla.
 The system shall support Unicode encoding to ensure proper storage, processing, and display of Bangla text.
 The system shall support Bangla input through standard Unicode-compatible keyboards and input methods.
