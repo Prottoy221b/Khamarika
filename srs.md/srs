@@ -4,8 +4,8 @@
 ## KHAMARIKA---- —A connected platform with full crop & livestock management systems, vet appointments & disease diagnosis, agri-inputs trading, and direct farm-to-buyer produce sales — all in one place.
 
 
-**Version:** 1.0 — Draft  
-**Date:** December 15, 2026  
+**Version:** 0.2 — Draft  
+**Date:** January 1, 2027  
 **Course:** CSE 3412 · System Analysis and Design Lab · Section B · Fall 2026  
 **Team:** Syndicate-1  
 **Prepared by:** Nagib Mahmud Prottoy-0112430215 (Project Manager and Development Lead)
@@ -23,6 +23,8 @@ Md Mahir Abdur Rohman-0112430233 (QA Lead and Development)
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 0.1 | 2026-12-14 | Nagib Mahmud Prottoy | First draft: Sections 1–2 (scope and product description) |
+| 1.0 | 2026-12-15 | Syndicate-1 | Initial consolidated SRS draft. |
+| 1.1 | 2027-01-01 | Nagib Mahmud Prottoy  | Aligned product vision, six signup roles, cross-platform scope, proposed architecture, integrations, and operational requirements; corrected copied and inconsistent content. |
 
 > **---
 
@@ -53,7 +55,7 @@ Khamarika is a digital agriculture and livestock management platform designed to
 
 #### What the system WILL do (Must / Should from MoSCoW):
 
-Allow users to register and access the platform based on their respective roles, including Farmer, Poultry Owner, Cow Owner, Krishibid, and Polli Chikitshok.
+Allow users to register and access the platform based on their respective roles, including Crop Owner/Farmer, Poultry Owner, Cow Owner, Agronomist/Krishibid, Veterinary Doctor, and Buyer/Seller. Admin access shall be assigned internally.
 Allow farmers to manage crop-related information and maintain records of their agricultural activities.
 Allow poultry and cow owners to maintain livestock records and monitor their farming activities.
 Provide information and support related to common agricultural and livestock diseases and health management.
@@ -163,42 +165,19 @@ Appendix C — Supplementary Information contains additional project terminology
 
 ### 2.1 Product Perspective
 
-HealthBridge BD is a new, independent product with no direct predecessor within the team. It is not a component of a larger system; it is a standalone platform. However, it must interoperate with several external systems to function:
+KHAMARIKA is an integrated AgriTech platform for Bangladesh, connecting crop farmers, poultry owners, cow owners, Agronomists/Krishibid, Veterinary Doctors, buyers, and sellers. It combines farm and livestock management, health information, expert discovery and consultation, a multi-vendor marketplace, Khamarika's own shop, accounting, reporting, payments, notifications, and administration.
 
-- **bKash and Nagad** payment gateways — via their published REST APIs — to process appointment fees.
-- **SSL Wireless SMS Gateway** — to deliver OTP codes and appointment reminders to patients and doctors.
-- **Jitsi Meet SDK** (self-hosted) — to provide WebRTC-based video infrastructure for teleconsultation.
-- **Partner diagnostic centre portal** — via REST webhooks — to receive lab result uploads.
-- **Firebase Cloud Messaging (FCM)** — to deliver push notifications to Android patients.
+The platform shall be accessible through a responsive web application and Android/iOS mobile applications. All clients shall use a shared backend API and central data store.
 
-The platform is accessible via a React Native mobile app (Android and iOS) for patients, and a React.js web application for doctors and administrators.
+**Six public signup roles:** Crop Owner/Farmer, Poultry Owner, Cow Owner, Agronomist/Krishibid, Veterinary Doctor, and Buyer/Seller. Admin is a privileged role assigned internally and is not selectable during public registration. Buyer and seller functions are marketplace capabilities; eligible users may buy and sell using one account, subject to platform permissions.
 
-**Context diagram (described — see Figma Appendix page for the drawn version):**
+**Major product areas:** (1) public homepage, registration, login, password recovery, and role-specific dashboards; (2) crop, poultry, and cattle records and activity tracking; (3) searchable crop/livestock disease information; (4) verified expert profiles, location-aware search, consultation requests, availability, and appointments; (5) third-party marketplace listings, cart, checkout, and order tracking; (6) separate Khamarika shop catalogue, stock, and orders; (7) farm income/expense accounting and reports; and (8) subscriptions, advertisements, payments, notifications, moderation, and admin operations.
 
- ┌──────────────┐        ┌────────────────────┐        ┌──────────────┐
- │    Farmer    │◄──────►│                    │◄──────►│ Poultry Owner│
- └──────────────┘        │                    │        └──────────────┘
-                         │                    │
- ┌──────────────┐        │                    │        ┌──────────────┐
- │   Cow Owner  │◄──────►│     KHAMARIKA    │◄──────►  │  Krishibid   │
- └──────────────┘        │                    │        └──────────────┘
-                         │                    │
- ┌──────────────┐        │                    │        ┌──────────────┐
- │    Buyer     │◄──────►│                    │◄──────►│Veterinary Doc│
- └──────────────┘        └────────────────────┘        └──────────────┘
-                                  ▲ ▼
-              ┌───────────────────┼────────────────────┐
-              │                   │                    │
-       Payment Gateway       SMS Gateway        Push Notification
-         (Payments)        (OTP + Alerts)          (Updates)
-              │
-       Third-Party Sellers
-       (Marketplace Products)
+The initial release provides informational disease content and access to qualified experts; it does not automatically diagnose disease or prescribe treatment. Physical examinations and professional judgment remain the responsibility of qualified practitioners.
 
-              ┌──────────────────────────────┐
-              │             Admin            │
-              │    (Platform Management)     │
-              └──────────────────────────────┘
+**External integrations:** Potential integrations include approved Bangladesh payment providers (such as bKash/Nagad through a supported provider), SMS/OTP, email, push notifications (such as Firebase Cloud Messaging), maps/geocoding, and video/voice consultation services. These are conditional until providers, API terms, costs, credentials, and sandbox access are confirmed. No diagnostic-centre portal or healthcare-specific integration is assumed.
+
+**Architecture approach:** Start with a modular monolith backend and versioned APIs. Keep business domains separated so that services can be extracted later if justified; microservices are not required for the initial release.
 
 2.2 Product Functions
 The following section provides a summary of the major and supporting functions that the Khamarika platform is expected to provide.
@@ -227,50 +206,51 @@ F18	Admin Dashboard and Platform Management	Provides administrators with central
 
 
 2.3 User Classes and Characteristics
-User Class	Description	Technical Skill Level	Frequency of Use
-Farmer	An individual involved in agricultural activities who uses the platform to manage crop information, maintain farming records, access agricultural advice, and buy or sell agricultural products.	Low to Medium. Requires a simple and user-friendly interface with clear navigation and accessible agricultural information.	Daily to weekly, depending on farming activities.
-Poultry Owner	An individual or business owner involved in poultry farming who uses the platform to maintain poultry records, monitor production, access health-related information, and connect with Veterinary Doctors.	Low to Medium. Requires simple dashboards and easy-to-understand poultry management features.	Daily, for monitoring poultry activities and maintaining records.
-Cow Owner	An individual or business owner involved in cattle farming who uses the platform to maintain cattle records, monitor livestock activities, access veterinary assistance, and manage farm-related information.	Low to Medium. Requires an intuitive interface for managing livestock information and farming records.	Daily to weekly, depending on livestock management activities.
-Krishibid	An agricultural expert who provides professional agricultural advice and consultation to farmers through the platform. Uses the system to manage professional profiles, consultation requests, appointments, and related services.	Medium. Comfortable with digital communication, profile management, and appointment scheduling.	Daily or several times per week, depending on consultation requests.
-Veterinary Doctor	A qualified veterinary professional who provides consultation and livestock healthcare-related assistance to poultry and cow owners. Uses the platform to manage professional profiles, consultation requests, and appointments.	Medium. Comfortable with digital communication, professional profile management, and appointment handling.	Daily or several times per week, depending on consultation requests.
-Buyer	A registered user who browses, searches, and purchases agricultural, livestock, and farming-related products through the marketplace or Khamarika's own shop.	Low to Medium. Requires a simple shopping interface with clear product information and an easy purchasing process.	Weekly to monthly, depending on purchasing needs.
-Seller	An individual or business that lists and sells agricultural or livestock-related products through the marketplace. Uses the system to manage product listings, prices, and sales-related activities.	Medium. Requires familiarity with product management, order handling, and marketplace operations.	Daily or several times per week, depending on sales activities.
-Platform Admin	An authorized administrator responsible for managing user accounts, verifying experts, monitoring marketplace activities, managing products and advertisements, handling complaints, and overseeing overall platform operations.	High. Requires advanced knowledge of the system's administrative features and management tools.	Daily.
 
+| User Class | Description | Technical Skill Level | Frequency |
+|---|---|---|---|
+| Crop Owner / Farmer | Manages crops, cultivation activities, farm expenses, seeks agronomy advice, and may buy or sell products. | Low to Medium | Daily to weekly |
+| Poultry Owner | Manages poultry farms/flocks, feed, production, mortality, vaccination, and health records; may consult veterinary doctors. | Low to Medium | Daily |
+| Cow Owner | Manages cattle, feeding, milk production, breeding, vaccination, and health records; may consult veterinary doctors. | Low to Medium | Daily to weekly |
+| Agronomist / Krishibid | Maintains professional profile and qualifications, and manages consultation requests, availability, and appointments. | Medium | Daily or several times per week |
+| Veterinary Doctor | Maintains professional profile and qualifications, and manages consultation requests, availability, and appointments. | Medium | Daily or several times per week |
+| Buyer/Seller | Browses and purchases products; eligible accounts may also create listings and manage sales/orders. | Low to Medium | Weekly to daily |
+| Platform Admin | Manages users, expert verification, marketplace moderation, own shop, orders, payments, subscriptions, advertisements, complaints, and settings. | High | Daily |
 
-
----
+The six classes above are the public signup choices. Admin is assigned by an authorized administrator. Buyer and seller actions are marketplace permissions rather than separate account identities. The detailed role-permission matrix shall be defined during system design.
 
 2.4 Operating Environment
-Khamarika will operate as a web-based digital agriculture and livestock management platform. The system will be accessible through smartphones, tablets, laptops, and desktop computers using modern web browsers.
-Layer	Technologies / Specifications
-Frontend	HTML5, CSS3, JavaScript
-Backend	PHP
-Local Development Environment	XAMPP
-Web Server	Apache HTTP Server
-Database Management System	MySQL
-User Interface	Responsive web interface
-Admin Interface	Web-based administrative dashboard
-Client Operating Systems	Android, Windows, macOS, and other operating systems supporting modern web browsers
-Supported Browsers	Latest stable versions of Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari
-Hosting Environment	Web hosting environment supporting PHP and MySQL
-Network	Internet connection required to access the platform
-External Services	Payment gateway, SMS gateway, and notification services, depending on selected integrations
-The platform will provide a responsive and user-friendly interface to accommodate users with different levels of technical experience and devices with varying screen sizes. XAMPP will be used as the local development environment for running the PHP application and MySQL database during development and testing.
+
+KHAMARIKA will consist of a responsive web application, Android and iOS applications, and a shared backend API.
+
+| Layer | Proposed baseline |
+|---|---|
+| Web frontend | Next.js, React, TypeScript |
+| Mobile applications | Flutter and Dart |
+| Backend | NestJS and TypeScript, REST/JSON APIs |
+| Database | PostgreSQL; PostGIS may support location-aware discovery |
+| Cache / background jobs | Redis where required |
+| Media storage | S3-compatible object storage or equivalent |
+| API transport | HTTPS, REST, JSON, UTF-8 |
+| Notifications | In-app initially; email, SMS, and push providers when selected |
+| Development | Git/GitHub, automated tests, environment-based configuration, CI/CD as appropriate |
+| Clients | Modern browsers on desktop/tablet/mobile; Android and iOS apps |
+
+This is the proposed target technology baseline and must be confirmed by the project team and Course Teacher where required. Exact versions, hosting, payment, SMS, maps, and other provider choices shall be documented in the technical design.
+
 2.5 Design and Implementation Constraints
-The design and implementation of Khamarika will be subject to the following constraints:
-Fixed Technology Stack: The frontend must be developed using HTML5, CSS3, and JavaScript. PHP must be used for backend development, and MySQL must be used as the Database Management System (DBMS). XAMPP will be used as the local development environment. Any changes to the selected technology stack must be approved by the Course Teacher.
-Language Requirement: Bangla will be the primary language of Khamarika, as the platform is primarily intended for farmers and livestock owners in Bangladesh. Major user interface elements, navigation labels, instructions, notifications, and system messages must be presented in Bangla. English language support will not be mandatory for the initial version. Technical
-terms, scientific disease names, and medicine names may retain their English terminology where necessary.
-Web-Based Platform: Khamarika must be developed as a web-based application accessible through modern web browsers on smartphones, tablets, laptops, and desktop computers.
-Responsive Design: The user interface must adapt to different screen sizes and resolutions. Particular attention must be given to smartphone usability, considering that many farmers and livestock owners may primarily access the platform through mobile devices.
-Browser Compatibility: The system must support the latest stable versions of commonly used web browsers, including Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari.
-Internet Dependency: An active internet connection will be required to access the platform and use its online services. Full offline functionality will not be supported in the initial version.
-Data Security and Privacy: The system must protect users' personal information, agricultural records, livestock health information, financial records, and transaction details. Access to sensitive information must be controlled according to user roles.
-Payment Security: If online payment facilities are implemented, payment processing must follow the applicable requirements of the selected payment service provider and relevant regulations in Bangladesh. Sensitive payment credentials must not be stored directly by the platform.
-Budget Constraint: Initially, the project will be developed with a budget of BDT 0. The development team will prioritize free and open-source technologies, tools, and services. Any paid services or integrations may be considered in future phases, subject to budget availability and approval from the relevant stakeholders.
-Academic Project Constraint: Khamarika is an academic project and must be developed within the available time, technical skills, team resources, and facilities. The development process and final deliverables must comply with the requirements and guidelines provided by the Course Teacher.
-Project Deadline: All development, testing, documentation, and final submission activities must be completed within the deadline specified by the Course Teacher.
+
+- **Cross-platform:** The product vision includes responsive web plus Android and iOS applications sharing one backend API.
+- **Proposed stack:** Next.js/React/TypeScript for web, Flutter/Dart for mobile, NestJS/TypeScript for backend, and PostgreSQL for persistence. Final selection requires team and, where applicable, Course Teacher approval.
+- **Architecture:** Use a modular monolith initially; microservices are not required for the first release.
+- **Language:** Bangla is the primary interface language. English may be added later; recognized scientific terms may remain in English.
+- **Responsive design:** Web layouts shall support 360–1920 CSS pixel widths; mobile apps shall support common Android/iOS screen sizes.
+- **Connectivity:** Online services require internet. Full offline operation is outside the initial release unless separately approved.
+- **Security:** Personal, farm, animal-health, professional, financial, and transaction data require authentication, server-side authorization, secure transport, and validation.
+- **Payments:** Use a selected provider's approved integration. Do not store payment PINs, card security codes, or one-time payment credentials.
+- **Budget:** Prefer free/open-source development tools. Paid hosting and external services require budget review.
+- **Academic delivery:** Scope and delivery dates remain subject to team capacity and Course Teacher requirements.
+
 2.6 Assumptions and Dependencies
 Assumptions:
 A1 — Farmers, poultry owners, and cow owners will have access to a smartphone, tablet, or computer with a modern web browser to access the Khamarika platform.
@@ -278,11 +258,11 @@ A2 — All users will have access to an active internet connection while using t
 A3 — Users will provide accurate personal, agricultural, and livestock-related information during registration and while using the platform.
 A4 — Krishibid and Veterinary Doctors will provide valid professional information and relevant qualifications during registration. Manual verification by the Admin will be acceptable for the academic prototype; integration with external government verification APIs is not planned.
 A5 — Users will have sufficient understanding of Bangla to interact with the platform, as Bangla will be the primary language of the system.
-A6 — The project team will have access to the necessary development tools and resources, including HTML5, CSS3, JavaScript, PHP, MySQL, and XAMPP, throughout the development process.
+A6 — The project team will have access to the necessary development tools and resources, including the approved web, mobile, backend, database, and version-control tools throughout the development process.
 A7 — Farmers, livestock owners, experts, buyers, and sellers will be willing to use the platform for agricultural activities, expert consultations, and buying and selling agricultural and livestock-related products.
 Dependencies:
-D1 — A PHP-compatible web hosting service must be available before deploying Khamarika for online access. XAMPP will be used for local development and testing.
-D2 — A MySQL database environment must be configured and accessible before implementing the core application features that require persistent data storage.
+D1 — A hosting environment compatible with the approved backend and frontend deployment architecture must be available before online deployment.
+D2 — A PostgreSQL (or formally approved alternative) database environment must be configured before implementing features that require persistent data storage.
 D3 — Payment gateway sandbox credentials and integration documentation must be obtained and tested before implementing and testing online payment functionality. Live payment processing is not required for the initial academic prototype.
 D4 — The Course Teacher's instructions, project evaluation criteria, and submission deadlines must be available to guide the development and delivery of the academic project.
 D5 — If SMS-based OTP verification or notifications are implemented, an appropriate SMS gateway account and testing credentials must be available before integrating those services.
@@ -290,7 +270,7 @@ D6 — If browser or device push notifications are implemented, the required thi
 Dependency Ownership:
 Dependency	Responsible Owner
 D1 — Web Hosting	Student 1
-D2 — MySQL Database	Student 2
+D2 — PostgreSQL Database	Student 2
 D3 — Payment Gateway	Student 3
 D4 — Academic Requirements	Project Team Leader
 D5 — SMS Gateway	Student 4
@@ -298,7 +278,7 @@ D6 — Push Notifications	Student 1
 
 3. External Interface Requirements
 3.1 User Interfaces
-Khamarika will provide a responsive and user-friendly web interface for farmers, poultry owners, cow owners, Krishibid, Veterinary Doctors, buyers, sellers, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
+Khamarika will provide a responsive web interface and Android/iOS applications for Crop Owners/Farmers, Poultry Owners, Cow Owners, Agronomists/Krishibid, Veterinary Doctors, Buyer/Seller users, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
 The following screens are planned for the Khamarika platform:
 Screen	User(s)	Key Design Requirements
 Splash / Welcome Page	All	Platform logo, welcome message, brief introduction, and navigation options for registration and login.
@@ -352,34 +332,34 @@ The system will support these hardware interfaces through standard browser capab
 ---
 
 3.3 Software Interfaces
-Software Component / External Service	Version / Protocol	Purpose	Data Exchanged
-HTML5	Latest Standard	Provides the structure and content of the Khamarika web application.	User interface elements, forms, tables, and application content.
-CSS3	Latest Standard	Controls the visual presentation, layout, and responsive design of the platform.	Styling rules, layouts, and responsive design properties.
-JavaScript	ECMAScript 6+	Handles client-side interactions, form validation, dynamic content updates, and communication with the PHP backend.	User inputs, form data, API requests, and response data.
-PHP	Version to be finalized	Server-side programming language responsible for application logic, authentication, request processing, and database operations.	User information, crop records, livestock data, appointments, product details, orders, and financial records.
-MySQL	Version to be finalized · TCP/IP port 3306	Primary relational database management system for storing and managing application data.	User accounts, agricultural records, livestock information, expert profiles, appointments, products, orders, and transaction records.
-Apache HTTP Server	Version bundled with the selected XAMPP release · HTTP/HTTPS	Handles incoming web requests and serves the PHP-based application to users.	HTTP requests, application pages, form submissions, and uploaded files.
-XAMPP	Version to be finalized	Provides the local development and testing environment, including Apache, PHP, and the database server.	Application files, database connections, and local development data.
-Payment Gateway API	Provider and API version to be finalized · REST/HTTPS	Processes online payments for expert consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions.	Payment amount, order reference, transaction ID, payment status, and payment confirmation.
-SMS Gateway API	Provider and API version to be finalized · REST/HTTPS	If integrated, sends OTP codes and important SMS notifications, such as appointment reminders and order updates.	Recipient mobile number, message content, OTP code, and delivery status.
-Push Notification Service	Provider and API version to be finalized · HTTPS	If integrated, delivers notifications about appointments, consultations, orders, and other platform activities to supported devices.	Notification title, message body, recipient device token, and relevant reference information.
-Web Browsers	Latest stable versions	Provides users with access to the Khamarika platform through smartphones, tablets, laptops, and desktop computers.	User inputs, page requests, form submissions, and displayed application data.
-The PHP backend will interact with the MySQL database to manage application data. The frontend will communicate with the backend using standard web technologies. External services, including payment gateways, SMS gateways, and push notification services, will be integrated according to the final project requirements and available resources.
+
+| Component / Service | Proposed technology / protocol | Purpose |
+|---|---|---|
+| Web client | Next.js, React, TypeScript | Responsive browser experience |
+| Mobile clients | Flutter, Dart | Android and iOS applications |
+| Backend API | NestJS, TypeScript, REST/JSON over HTTPS | Business logic, authentication, authorization |
+| Database | PostgreSQL; PostGIS if needed | Platform records and geospatial queries |
+| Cache / job queue | Redis where needed | Caching and asynchronous tasks |
+| Object storage | S3-compatible storage or equivalent | Profile, crop, animal, product images, and documents |
+| Payment provider | Selected provider REST/HTTPS API | Consultation, marketplace, shop, subscription payments |
+| SMS/email | Selected provider HTTPS API | OTP and transactional messages when enabled |
+| Push notification | FCM or equivalent | Mobile push notifications |
+| Maps/geocoding | Selected provider | Location selection and nearby expert search |
+| Video/voice | Selected provider, if enabled | Remote consultation |
+
+External services remain conditional until provider, API version, pricing, privacy terms, credentials, and sandbox access are confirmed.
 
 ### 3.4 Communication Interfaces
 
-3.4 Communication Interfaces
-
-HTTPS (TLS): All client–server communication will use HTTPS in the production environment to ensure secure data transmission. HTTP requests should be redirected to HTTPS. TLS certificates will be configured through the selected hosting provider.
-REST / JSON: The back-end may use REST-based communication with JSON payloads encoded in UTF-8. Bangla text and other multilingual content will be transmitted using Unicode encoding to ensure proper data representation.
-AJAX / Fetch API: Asynchronous communication between the frontend and PHP backend will be supported through AJAX or the JavaScript Fetch API. This will allow users to submit forms, retrieve information, and update selected interface components without requiring a complete page reload.
-Database Communication: The PHP backend will communicate with the MySQL database using secure database connectivity. Database operations will include inserting, retrieving, updating, and deleting user information, agricultural records, livestock data, appointments, products, orders, and financial records.
-SMS: If an SMS gateway is integrated, OTP codes and important notifications, such as appointment reminders and order updates, will be delivered through the selected SMS provider's API over HTTPS.
-Payment Gateway Communication: Online payments for consultations, marketplace purchases, Khamarika shop orders, and premium subscriptions will be processed through the selected payment gateway. Payment requests and responses will be exchanged through secure HTTPS API communication. Payment callback notifications must be verified before updating transaction status.
-Push Notifications: If a push notification service is integrated, notifications related to appointments, consultations, orders, and other platform activities will be delivered to supported user devices through the provider's HTTPS-based notification service.
-File Transfer: Agricultural images, livestock photographs, and relevant documents will be uploaded through HTTP/HTTPS. Users will also be able to download generated reports, invoices, and other platform documents.
-The system will require an active internet connection for normal operation. Communication failures and unavailable external services will be handled through appropriate error messages and retry mechanisms where applicable.
----
+- Web and mobile clients shall communicate with versioned backend REST APIs using JSON encoded in UTF-8.
+- Production client-server communication shall use HTTPS with TLS 1.2 or higher.
+- Protected API requests shall use the selected secure session/token strategy; credentials shall not be exposed in URLs or client logs.
+- Only the backend shall connect directly to PostgreSQL. Database credentials shall remain server-side.
+- Uploaded files shall pass file type, size, ownership, and access validation.
+- Payment initiation and verification shall use the selected provider's secure API. Server-side verification is mandatory before confirming payment.
+- In-app notifications shall be supported. SMS, email, and push notifications shall use configured providers.
+- Map and video/voice services shall use approved APIs and request user permission where required.
+- Network and provider failures shall produce clear status messages. Retries must not create duplicate orders, payments, or bookings.
 
 ## 4. Functional Requirements
 
@@ -392,7 +372,7 @@ Description and priority: Every user must create an account and authenticate bef
 Stimulus / response sequences: A new user opens the Khamarika website → selects the registration option → chooses a user role → completes the registration form → submits the information → the system validates the submitted data → creates the account → the user logs in using registered credentials → the system grants access according to the assigned role.
 ID	Requirement	Priority	Source
 FR-AUTH-01	The system shall allow new users to register by providing their full name, mobile number, email address (if applicable), password, and user role.	Must	Project scope
-FR-AUTH-02	The system shall allow users to register under the roles of Farmer, Poultry Owner, Cow Owner, Krishibid, Veterinary Doctor, Buyer, or Seller.	Must	Project scope
+FR-AUTH-02	The system shall allow registration under six public roles: Crop Owner/Farmer, Poultry Owner, Cow Owner, Agronomist/Krishibid, Veterinary Doctor, or Buyer/Seller. Admin shall be assigned internally. Buyer and seller capabilities shall be marketplace permissions and shall not require duplicate accounts.	Must	Project scope
 FR-AUTH-03	The system shall validate registration information and prevent account creation when mandatory fields are missing or invalid.	Must	System validation requirement
 FR-AUTH-04	The system shall allow registered users to log in using their registered credentials.	Must	Project scope
 FR-AUTH-05	The system shall validate user credentials before granting access to protected platform features.	Must	Security requirement
@@ -407,7 +387,7 @@ ID	Requirement	Priority	Source
 FR-PROFILE-01	The system shall allow authenticated users to view their personal profile information.	Must	Project scope
 FR-PROFILE-02	The system shall allow users to update their personal information, including name and contact details.	Must	Project scope
 FR-PROFILE-03	The system shall allow users to upload or change their profile photographs.	Should	Project scope
-FR-PROFILE-04	The system shall maintain separate profile information for farmers, poultry owners, cow owners, Krishibid, and Veterinary Doctors.	Must	Project scope
+FR-PROFILE-04	The system shall maintain role-appropriate profile information for Crop Owners/Farmers, Poultry Owners, Cow Owners, Agronomists/Krishibid, Veterinary Doctors, and Buyer/Seller accounts.	Must	Project scope
 FR-PROFILE-05	The system shall allow Krishibid and Veterinary Doctors to provide their professional qualifications and relevant experience.	Must	Project scope
 FR-PROFILE-06	The system shall allow administrators to review and verify professional information submitted by Krishibid and Veterinary Doctors.	Must	Admin management requirement
 4.3 Crop Management (FR-CROP) — Must
@@ -587,7 +567,7 @@ NFR-REL-05	Reliability	The system shall perform database backups at least once e
 NFR-REL-06	Reliability	The system shall support restoration of the latest available database backup within 8 hours of a confirmed database failure under the documented backup and recovery procedure.
 NFR-MNT-01	Maintainability	The application source code shall be organized into separate functional modules for authentication, user management, crop management, poultry management, cattle management, marketplace, payment, and administration.
 NFR-MNT-02	Maintainability	The project shall maintain documented database schemas describing tables, fields, primary keys, foreign keys, and relationships.
-NFR-MNT-03	Maintainability	At least 60% of the critical backend business logic shall be covered by automated tests, measured using a PHP-compatible test coverage tool.
+NFR-MNT-03	Maintainability	At least 60% of the critical backend business logic shall be covered by automated tests, measured using a test coverage tool compatible with the selected backend language and framework.
 NFR-MNT-04	Maintainability	The project shall maintain installation, configuration, database setup, and deployment documentation, updating the documentation whenever relevant configuration or deployment procedures change.
 NFR-MNT-05	Maintainability	All major functional modules shall use meaningful names and consistent coding conventions to support future debugging and maintenance.
 NFR-SCL-01	Scalability	The system shall support at least 100 registered users and 50 concurrent users during performance testing while meeting the specified performance requirements.
@@ -621,7 +601,7 @@ Appointment records, consultation requests, and expert-related information shall
 Upon an approved account deletion request, the system shall delete or anonymize personal information according to applicable legal requirements and the platform's data retention policy.
 Database backup copies shall follow the retention schedule defined in Section 6.2.
 6.2 Backup and Recovery
-Daily Database Backup: The MySQL database shall be backed up at least once every 24 hours in the production environment.
+Daily Database Backup: The production PostgreSQL database (or finally approved DBMS) shall be backed up at least once every 24 hours in the production environment.
 Weekly Full Backup: A complete database backup shall be created at least once every 7 days.
 Backup Retention: The system shall retain at least 7 daily backup copies and 4 weekly full backup copies.
 Uploaded Files Backup: Important uploaded files, including crop photographs, livestock images, profile photographs, and relevant documents, shall be included in the backup strategy.
@@ -629,7 +609,7 @@ Backup Security: Backup files shall be protected against unauthorized access and
 Recovery Point Objective (RPO): The maximum acceptable data loss following a system failure shall be 24 hours.
 Recovery Time Objective (RTO): The system shall target restoration of essential platform services within 8 hours following a confirmed major failure.
 Recovery Testing: The backup restoration procedure shall be tested periodically to verify the integrity and usability of backup data.
-For the academic prototype, database backups may be performed manually using MySQL backup tools. Automated backup scheduling shall be implemented when the platform is deployed in a production environment.
+For the academic prototype, database backups may be performed manually using backup tools compatible with the selected DBMS. Automated backup scheduling shall be implemented when the platform is deployed in a production environment.
 6.3 Legal and Regulatory Compliance
 The platform shall display its Privacy Policy and Terms of Service during user registration. Users shall be required to provide explicit acceptance before completing registration.
 The platform shall collect and process users' personal, agricultural, livestock, and financial information only for legitimate platform-related purposes.
@@ -663,6 +643,6 @@ All financial amounts shall be displayed in Bangladeshi Taka (BDT).
 ---
 
 
-*Khamarika SRS v1.0 · UIU SAD Lab Project · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
+*Khamarika SRS v0.1 · UIU SAD Lab Project · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
 *All persons, organisations, and data in this document are fictional and created solely for teaching purposes.*
 
