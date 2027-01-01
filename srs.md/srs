@@ -55,7 +55,7 @@ Khamarika is a digital agriculture and livestock management platform designed to
 
 #### What the system WILL do (Must / Should from MoSCoW):
 
-Allow users to register and access the platform based on their respective roles, including Farmer, Poultry Owner, Cow Owner, Krishibid, and Polli Chikitshok.
+Allow users to register and access the platform based on their respective roles, including Crop Owner/Farmer, Poultry Owner, Cow Owner, Agronomist/Krishibid, Veterinary Doctor, and Buyer/Seller. Admin access shall be assigned internally.
 Allow farmers to manage crop-related information and maintain records of their agricultural activities.
 Allow poultry and cow owners to maintain livestock records and monitor their farming activities.
 Provide information and support related to common agricultural and livestock diseases and health management.
@@ -258,11 +258,11 @@ A2 — All users will have access to an active internet connection while using t
 A3 — Users will provide accurate personal, agricultural, and livestock-related information during registration and while using the platform.
 A4 — Krishibid and Veterinary Doctors will provide valid professional information and relevant qualifications during registration. Manual verification by the Admin will be acceptable for the academic prototype; integration with external government verification APIs is not planned.
 A5 — Users will have sufficient understanding of Bangla to interact with the platform, as Bangla will be the primary language of the system.
-A6 — The project team will have access to the necessary development tools and resources, including HTML5, CSS3, JavaScript, PHP, MySQL, and XAMPP, throughout the development process.
+A6 — The project team will have access to the necessary development tools and resources, including the approved web, mobile, backend, database, and version-control tools throughout the development process.
 A7 — Farmers, livestock owners, experts, buyers, and sellers will be willing to use the platform for agricultural activities, expert consultations, and buying and selling agricultural and livestock-related products.
 Dependencies:
-D1 — A PHP-compatible web hosting service must be available before deploying Khamarika for online access. XAMPP will be used for local development and testing.
-D2 — A MySQL database environment must be configured and accessible before implementing the core application features that require persistent data storage.
+D1 — A hosting environment compatible with the approved backend and frontend deployment architecture must be available before online deployment.
+D2 — A PostgreSQL (or formally approved alternative) database environment must be configured before implementing features that require persistent data storage.
 D3 — Payment gateway sandbox credentials and integration documentation must be obtained and tested before implementing and testing online payment functionality. Live payment processing is not required for the initial academic prototype.
 D4 — The Course Teacher's instructions, project evaluation criteria, and submission deadlines must be available to guide the development and delivery of the academic project.
 D5 — If SMS-based OTP verification or notifications are implemented, an appropriate SMS gateway account and testing credentials must be available before integrating those services.
@@ -270,7 +270,7 @@ D6 — If browser or device push notifications are implemented, the required thi
 Dependency Ownership:
 Dependency	Responsible Owner
 D1 — Web Hosting	Student 1
-D2 — MySQL Database	Student 2
+D2 — PostgreSQL Database	Student 2
 D3 — Payment Gateway	Student 3
 D4 — Academic Requirements	Project Team Leader
 D5 — SMS Gateway	Student 4
@@ -278,7 +278,7 @@ D6 — Push Notifications	Student 1
 
 3. External Interface Requirements
 3.1 User Interfaces
-Khamarika will provide a responsive and user-friendly web interface for farmers, poultry owners, cow owners, Krishibid, Veterinary Doctors, buyers, sellers, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
+Khamarika will provide a responsive web interface and Android/iOS applications for Crop Owners/Farmers, Poultry Owners, Cow Owners, Agronomists/Krishibid, Veterinary Doctors, Buyer/Seller users, and administrators. The user interface will be primarily designed in Bangla to ensure accessibility and ease of use for the target users in Bangladesh.
 The following screens are planned for the Khamarika platform:
 Screen	User(s)	Key Design Requirements
 Splash / Welcome Page	All	Platform logo, welcome message, brief introduction, and navigation options for registration and login.
