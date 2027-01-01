@@ -12,6 +12,8 @@ import { compare, hash } from 'bcryptjs';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -22,8 +24,7 @@ export class AuthService {
 
   // USER REGISTRATION
   async register(registerDto: RegisterDto) {
-    const { fullName, phone, email, password, district, role } =
-      registerDto;
+    const { fullName, phone, email, password, district, role } = registerDto;
 
     const existingUser = await this.prisma.user.findFirst({
       where: {
@@ -133,6 +134,106 @@ export class AuthService {
     return {
       success: true,
       user,
+    };
+  }
+
+  // UPDATE LOGGED-IN USER PROFILE
+  async updateProfile(userId: string, updateDto: UpdateProfileDto) {
+    const { fullName, email, district } = updateDto;
+
+    if (
+      fullName === undefined &&
+      email === undefined &&
+      district === undefined
+    ) {
+      throw new ConflictException('Provide at least one field to update');
+    }
+
+    const existingUser = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!existingUser) {
+      throw new NotFoundException('User not found');
+    }
+
+    if (email && email !== existingUser.email) {
+      const emailExists = await this.prisma.user.findUnique({
+        where: { email },
+      });
+
+      if (emailExists) {
+        throw new ConflictException('This email is already in use');
+      }
+    }
+
+    const updatedUser = await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        ...(fullName !== undefined ? { fullName } : {}),
+        ...(email !== undefined ? { email } : {}),
+        ...(district !== undefined ? { district } : {}),
+      },
+      select: {
+        id: true,
+        fullName: true,
+        phone: true,
+        email: true,
+        district: true,
+        role: true,
+        isVerified: true,
+        isActive: true,
+        updatedAt: true,
+      },
+    });
+
+    return {
+      success: true,
+      message: 'Profile updated successfully!',
+      user: updatedUser,
+    };
+  }
+
+  // CHANGE USER PASSWORD
+  async changePassword(
+    userId: string,
+    changePasswordDto: ChangePasswordDto,
+  ) {
+    const { currentPassword, newPassword } = changePasswordDto;
+
+    if (currentPassword === newPassword) {
+      throw new ConflictException(
+        'New password must be different from current password',
+      );
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const isPasswordValid = await compare(
+      currentPassword,
+      user.passwordHash,
+    );
+
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('Current password is incorrect');
+    }
+
+    const newPasswordHash = await hash(newPassword, 12);
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash: newPasswordHash },
+    });
+
+    return {
+      success: true,
+      message: 'Password changed successfully!',
     };
   }
 }
