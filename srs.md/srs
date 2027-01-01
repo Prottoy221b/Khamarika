@@ -4,7 +4,7 @@
 ## KHAMARIKA---- —A connected platform with full crop & livestock management systems, vet appointments & disease diagnosis, agri-inputs trading, and direct farm-to-buyer produce sales — all in one place.
 
 
-**Version:** 1.1 — Draft  
+**Version:** 0.2 — Draft  
 **Date:** January 1, 2027  
 **Course:** CSE 3412 · System Analysis and Design Lab · Section B · Fall 2026  
 **Team:** Syndicate-1  
@@ -24,7 +24,7 @@ Md Mahir Abdur Rohman-0112430233 (QA Lead and Development)
 |---------|------|--------|---------|
 | 0.1 | 2026-12-14 | Nagib Mahmud Prottoy | First draft: Sections 1–2 (scope and product description) |
 | 1.0 | 2026-12-15 | Syndicate-1 | Initial consolidated SRS draft. |
-| 1.1 | 2027-01-01 | Syndicate-1 | Aligned product vision, six signup roles, cross-platform scope, proposed architecture, integrations, and operational requirements; corrected copied and inconsistent content. |
+| 1.1 | 2027-01-01 | Nagib Mahmud Prottoy  | Aligned product vision, six signup roles, cross-platform scope, proposed architecture, integrations, and operational requirements; corrected copied and inconsistent content. |
 
 > **---
 
@@ -643,6 +643,6 @@ All financial amounts shall be displayed in Bangladeshi Taka (BDT).
 ---
 
 
-*Khamarika SRS v1.1 · UIU SAD Lab Project · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
+*Khamarika SRS v0.1 · UIU SAD Lab Project · Course Teacher: Rejwan Ahmed, CSE Department, UIU · Fall 2026*  
 *All persons, organisations, and data in this document are fictional and created solely for teaching purposes.*
 
