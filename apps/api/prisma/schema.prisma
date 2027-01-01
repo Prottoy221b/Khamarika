@@ -1,0 +1,32 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CROP_FARMER
+  VETERINARY_DOCTOR
+  AGRONOMIST
+  COW_OWNER
+  POULTRY_OWNER
+  BUYER_SELLER
+}
+
+model User {
+  id           String   @id @default(uuid())
+  fullName     String
+  phone        String   @unique
+  email        String?  @unique
+  passwordHash String
+  district     String
+  role         UserRole
+  isVerified   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

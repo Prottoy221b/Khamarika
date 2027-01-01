@@ -24,3 +24,17 @@ coverage/
 # OS files
 .DS_Store
 Thumbs.db
+# Coding agent generated files
+.agents/
+.claude/
+.windsurf/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Prisma generated client
+generated/prisma/
+
+# Postman local workspace data
+.postman/
+postman/globals/
