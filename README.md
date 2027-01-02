@@ -102,7 +102,7 @@ Farmers, cattle owners, poultry farmers, agricultural experts, veterinary doctor
 
 ## 📄 Project Status
 
-**Status:** Initial Development / Planning
+**Status:** Developing
 
 This project is under active development. Features, architecture, and implementation details may evolve as the project progresses.
 
