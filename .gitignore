@@ -38,3 +38,8 @@ generated/prisma/
 # Postman local workspace data
 .postman/
 postman/globals/
+
+
+# Generated coding agent files
+apps/api/AGENTS.md
+apps/api/skills-lock.json

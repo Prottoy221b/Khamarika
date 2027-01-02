@@ -4,14 +4,74 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import styles from "./login.module.css";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setNotice("Login UI প্রস্তুত। আসল লগইন চালু করতে Backend authentication যুক্ত করতে হবে।");
+ 
+async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+
+  const payload = {
+    phone: String(formData.get("phone") || "").trim(),
+    password: String(formData.get("password") || ""),
+  };
+
+  setLoading(true);
+  setNotice("");
+
+  try {
+    const response = await fetch(
+      "http://localhost:3001/api/auth/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        Array.isArray(data.message)
+          ? data.message.join(", ")
+          : data.message || "Login সফল হয়নি।"
+      );
+    }
+
+    if (!data.accessToken) {
+      throw new Error("Backend থেকে Access Token পাওয়া যায়নি।");
+    }
+
+    sessionStorage.setItem(
+      "khamarika_access_token",
+      data.accessToken
+    );
+
+   setNotice("Login সফল হয়েছে! Dashboard-এ নেওয়া হচ্ছে...");
+
+router.push("/dashboard");
+
+  } catch (error) {
+    setNotice(
+      error instanceof Error
+        ? error.message
+        : "Server-এর সঙ্গে যোগাযোগ করা যাচ্ছে না।"
+    );
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <main className={styles.page}>
@@ -98,9 +158,13 @@ export default function LoginPage() {
                 <span>আমাকে লগইন অবস্থায় রাখুন</span>
               </label>
 
-              <button type="submit" className={styles.submitButton}>
-                লগইন
-              </button>
+              <button
+  type="submit"
+  className={styles.submitButton}
+  disabled={loading}
+>
+  {loading ? "লগইন হচ্ছে..." : "লগইন"}
+</button>
 
               {notice && (
                 <p className={styles.notice} role="status">

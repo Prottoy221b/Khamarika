@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -47,13 +47,73 @@ const roles = [
 export default function SignupPage() {
   const [selectedRole, setSelectedRole] = useState("cattle-farmer");
   const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setNotice(
-      "ফর্মটি প্রস্তুত হয়েছে। প্রকৃত অ্যাকাউন্ট তৈরি করতে Backend ও Mobile OTP verification যুক্ত করতে হবে।"
+  
+async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+
+  setLoading(true);
+  setNotice("");
+
+  const formData = new FormData(form);
+
+  const roleMap: Record<string, string> = {
+    "cattle-farmer": "COW_OWNER",
+    "poultry-farmer": "POULTRY_OWNER",
+    vet: "VETERINARY_DOCTOR",
+    "crop-farmer": "CROP_FARMER",
+    buyer: "BUYER_SELLER",
+    agronomist: "AGRONOMIST",
+  };
+
+  const payload = {
+    fullName: String(formData.get("full_name") || "").trim(),
+    phone: String(formData.get("phone") || "").trim(),
+    password: String(formData.get("password") || ""),
+    district: String(formData.get("district") || ""),
+    role: roleMap[selectedRole],
+  };
+
+  try {
+    const response = await fetch(
+      "http://localhost:3001/api/auth/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
     );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        Array.isArray(data.message)
+          ? data.message.join(", ")
+          : data.message || "Account তৈরি করা যায়নি।"
+      );
+    }
+
+    form.reset();
+    setSelectedRole("cattle-farmer");
+    setNotice("অভিনন্দন! Account সফলভাবে তৈরি হয়েছে। এখন Login করুন।");
+
+  } catch (error) {
+    setNotice(
+      error instanceof Error
+        ? error.message
+        : "Server-এর সঙ্গে যোগাযোগ করা যাচ্ছে না।"
+    );
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <main className={styles.page}>
@@ -204,8 +264,12 @@ export default function SignupPage() {
               <span>আমি ব্যবহারের শর্ত ও গোপনীয়তা নীতিতে সম্মত।</span>
             </label>
 
-            <button type="submit" className={styles.submitButton}>
-              অ্যাকাউন্ট তৈরি করুন →
+            <button
+              type="submit"
+              className={styles.submitButton}
+              disabled={loading}
+            >
+              {loading ? "অপেক্ষা করুন..." : "অ্যাকাউন্ট তৈরি করুন →"}
             </button>
 
             {notice && (
